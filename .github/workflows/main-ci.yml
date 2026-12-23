@@ -10,19 +10,19 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   ci:
     name: Continuous Integration
     uses: $/.github/workflows/__shared-ci.yml
     permissions:
-      attestations: write
       actions: read
+      attestations: write
+      code-quality: write
       contents: read
       id-token: write
-      issues: write
+      issues: read
       packages: write
       pull-requests: write
       security-events: write
@@ -46,7 +46,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: hoverkraft-tech/ci-github-container/actions/helm/generate-docs@a5dc1ea7c1f4c2dffc3267c5be7304d01284f2ec # 4.2.1
+      - uses: hoverkraft-tech/ci-github-container/actions/helm/generate-docs@0ab8fc16d79b968e7d065e4026d4c803bd066a91 # 5.0.3
         with:
           working-directory: helm/chart
           values-file: values.yaml
