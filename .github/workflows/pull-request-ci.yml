@@ -2,6 +2,7 @@
 name: Pull request - Continuous Integration
 
 on:
+  merge_group:
   pull_request:
     branches:
       - main
@@ -10,19 +11,19 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   ci:
     name: Continuous Integration
     uses: $/.github/workflows/__shared-ci.yml
     permissions:
-      attestations: write
       actions: read
+      attestations: write
+      code-quality: write
       contents: read
       id-token: write
-      issues: write
+      issues: read
       packages: write
       pull-requests: write
       security-events: write
