@@ -9,6 +9,6 @@ permissions: {}
 
 jobs:
   title:
-    uses: hoverkraft-tech/ci-github-common/.github/workflows/semantic-pull-request.yml@5a2aa09e1eb17b18a932d2a88625e87e0c966f4b # 8.1.0
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/semantic-pull-request.yml@a5818491c7501e5e7c8880ddeaf2722ee6d047c0 # 8.1.2
     permissions:
       contents: read
