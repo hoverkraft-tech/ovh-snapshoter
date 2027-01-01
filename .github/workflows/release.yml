@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   prepare:
-    uses: hoverkraft-tech/ci-github-container/.github/workflows/prepare-chart-release.yml@0ab8fc16d79b968e7d065e4026d4c803bd066a91 # 5.0.3
+    uses: hoverkraft-tech/ci-github-container/.github/workflows/prepare-chart-release.yml@d8e79aa23daa46dc52ed5e0e708627836ff6e6ed # 5.1.0
     permissions:
       actions: write
       contents: write
@@ -62,7 +62,7 @@ jobs:
 
   promote:
     needs: [prepare, validate]
-    uses: hoverkraft-tech/ci-github-container/.github/workflows/docker-promote-images.yml@0ab8fc16d79b968e7d065e4026d4c803bd066a91 # 5.0.3
+    uses: hoverkraft-tech/ci-github-container/.github/workflows/docker-promote-images.yml@d8e79aa23daa46dc52ed5e0e708627836ff6e6ed # 5.1.0
     permissions:
       actions: read
       attestations: read
@@ -87,7 +87,7 @@ jobs:
     steps:
       - name: Publish and sign validated archive
         id: publish
-        uses: hoverkraft-tech/ci-github-container/actions/helm/release-chart@0ab8fc16d79b968e7d065e4026d4c803bd066a91 # 5.0.3
+        uses: hoverkraft-tech/ci-github-container/actions/helm/release-chart@d8e79aa23daa46dc52ed5e0e708627836ff6e6ed # 5.1.0
         with:
           artifact-id: ${{ needs.validate.outputs.artifact-id }}
           archive-name: ${{ needs.validate.outputs.archive-name }}
